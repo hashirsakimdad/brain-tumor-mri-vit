@@ -1,0 +1,1740 @@
+{
+ "config": {
+  "model": "google/vit-base-patch16-224",
+  "train_per_class": 500,
+  "val_per_class": 100,
+  "epochs": 3,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "seed": 42
+ },
+ "leak": {
+  "glioma": {
+   "exact": 5,
+   "near_or_exact": 7
+  },
+  "meningioma": {
+   "exact": 100,
+   "near_or_exact": 102
+  },
+  "notumor": {
+   "exact": 9,
+   "near_or_exact": 297
+  },
+  "pituitary": {
+   "exact": 0,
+   "near_or_exact": 0
+  }
+ },
+ "removed_from_pool": {
+  "glioma": 4,
+  "meningioma": 104,
+  "notumor": 418,
+  "pituitary": 0
+ },
+ "split": {
+  "train": 2000,
+  "val": 400,
+  "test": 1600
+ },
+ "size512": {
+  "glioma": {
+   "train": 1.0,
+   "test": 0.81
+  },
+  "meningioma": {
+   "train": 0.976,
+   "test": 0.7075
+  },
+  "notumor": {
+   "train": 0.008,
+   "test": 0.0075
+  },
+  "pituitary": {
+   "train": 0.946,
+   "test": 0.98
+  }
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.6503746198415756,
+   "train_acc": 0.7435,
+   "val_loss": 0.24348366260528564,
+   "val_acc": 0.92
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.18577316190302373,
+   "train_acc": 0.939,
+   "val_loss": 0.15447022020816803,
+   "val_acc": 0.945
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.11627443397790194,
+   "train_acc": 0.963,
+   "val_loss": 0.1437075436115265,
+   "val_acc": 0.95
+  }
+ ],
+ "train_minutes": 13.501032948493958,
+ "device": "CPU",
+ "test": {
+  "loss": 0.39924725890159607,
+  "accuracy": 0.875,
+  "macro_f1": 0.8737003665094142,
+  "report": {
+   "glioma": {
+    "precision": 0.952076677316294,
+    "recall": 0.745,
+    "f1-score": 0.8359046283309958,
+    "support": 400.0
+   },
+   "meningioma": {
+    "precision": 0.801452784503632,
+    "recall": 0.8275,
+    "f1-score": 0.8142681426814268,
+    "support": 400.0
+   },
+   "notumor": {
+    "precision": 0.8256302521008403,
+    "recall": 0.9825,
+    "f1-score": 0.8972602739726028,
+    "support": 400.0
+   },
+   "pituitary": {
+    "precision": 0.949748743718593,
+    "recall": 0.945,
+    "f1-score": 0.9473684210526315,
+    "support": 400.0
+   },
+   "accuracy": 0.875,
+   "macro avg": {
+    "precision": 0.8822271144098398,
+    "recall": 0.875,
+    "f1-score": 0.8737003665094142,
+    "support": 1600.0
+   },
+   "weighted avg": {
+    "precision": 0.8822271144098398,
+    "recall": 0.875,
+    "f1-score": 0.8737003665094142,
+    "support": 1600.0
+   }
+  },
+  "cm": [
+   [
+    298,
+    57,
+    37,
+    8
+   ],
+   [
+    11,
+    331,
+    46,
+    12
+   ],
+   [
+    2,
+    5,
+    393,
+    0
+   ],
+   [
+    2,
+    20,
+    0,
+    378
+   ]
+  ]
+ },
+ "binary": {
+  "sensitivity": 0.9308333333333333,
+  "specificity": 0.9825,
+  "missed": 83,
+  "false_alarm": 7
+ },
+ "cam_select": {
+  "Grad-CAM block 1": 0.12354835085570812,
+  "Grad-CAM block 2": 0.11523962542414665,
+  "Grad-CAM block 3": 0.22578859329223633,
+  "Grad-CAM block 4": 0.13157581351697445,
+  "Grad-CAM block 5": 0.2062370155006647,
+  "Grad-CAM block 6": 0.29659432023763654,
+  "Grad-CAM block 7": 0.24592450000345706,
+  "Grad-CAM block 8": 0.32316450998187063,
+  "Grad-CAM block 9": 0.1857707228511572,
+  "Grad-CAM block 10": 0.2707297258079052,
+  "Grad-CAM block 11": 0.12542260102927685,
+  "Grad-CAM block 12": 0.09608161635696888,
+  "Grad-weighted attention": 0.3484064366668463,
+  "Random patches": 0.06876920089125634
+ },
+ "cam_block": "Grad-CAM block 8",
+ "deletion": {
+  "Glioma": [
+   0.05253324925899506,
+   0.15232138574123383,
+   -0.00854915678501129,
+   0.43715680740540847,
+   0.23487914204597474,
+   0.4247959183673469
+  ],
+  "Meningioma": [
+   0.43651770412921903,
+   0.4092194414138794,
+   0.055320329666137695,
+   0.24917989373207092,
+   0.2139646093547344,
+   0.3975510204081631
+  ],
+  "No tumor": [
+   0.18296891689300537,
+   0.2829238176345825,
+   0.02149748206138611,
+   0.08484441852197051,
+   0.12002983186393976,
+   0.263265306122449
+  ],
+  "Pituitary": [
+   0.5281818974018097,
+   0.7244490975141525,
+   0.18466973185539245,
+   0.18087023100350053,
+   0.11330370515584946,
+   0.22642857142857142
+  ],
+  "All": [
+   0.3000504419207573,
+   0.39222843557596204,
+   0.06323459669947624,
+   0.2380128376657376,
+   0.1705443221051246,
+   0.32801020408163273
+  ]
+ },
+ "pairs": [
+  [
+   "Glioma",
+   "Meningioma",
+   57
+  ],
+  [
+   "Meningioma",
+   "No tumor",
+   46
+  ],
+  [
+   "Glioma",
+   "No tumor",
+   37
+  ],
+  [
+   "Pituitary",
+   "Meningioma",
+   20
+  ],
+  [
+   "Meningioma",
+   "Pituitary",
+   12
+  ],
+  [
+   "Meningioma",
+   "Glioma",
+   11
+  ],
+  [
+   "Glioma",
+   "Pituitary",
+   8
+  ],
+  [
+   "No tumor",
+   "Meningioma",
+   5
+  ],
+  [
+   "No tumor",
+   "Glioma",
+   2
+  ],
+  [
+   "Pituitary",
+   "Glioma",
+   2
+  ]
+ ],
+ "error_conf": {
+  "mean_wrong": 0.7566337585449219,
+  "mean_right": 0.9469359517097473,
+  "wrong_over_90": 60
+ },
+ "by_size": {
+  "glioma": {
+   "n512": 324,
+   "acc512": 0.8765432098765432,
+   "nother": 76,
+   "accother": 0.18421052631578946
+  },
+  "meningioma": {
+   "n512": 283,
+   "acc512": 0.9646643109540636,
+   "nother": 117,
+   "accother": 0.49572649572649574
+  },
+  "notumor": {
+   "n512": 3,
+   "acc512": 1.0,
+   "nother": 397,
+   "accother": 0.982367758186398
+  },
+  "pituitary": {
+   "n512": 392,
+   "acc512": 0.9438775510204082,
+   "nother": 8,
+   "accother": 1.0
+  }
+ },
+ "unique_test": 1579,
+ "referral": [
+  [
+   0,
+   1.0,
+   0.875,
+   200
+  ],
+  [
+   0.8,
+   0.86375,
+   0.9327062228654125,
+   93
+  ],
+  [
+   0.9,
+   0.78125,
+   0.952,
+   60
+  ],
+  [
+   0.95,
+   0.703125,
+   0.9662222222222222,
+   38
+  ],
+  [
+   0.99,
+   0.38875,
+   0.9887459807073955,
+   7
+  ]
+ ],
+ "ece": 0.050028612427413494,
+ "size_only_binary_acc": 0.890625,
+ "errors": [
+  [
+   "Te-gl_101.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9619091749191284,
+   true
+  ],
+  [
+   "Te-gl_102.jpg",
+   "Glioma",
+   "No tumor",
+   0.4118337035179138,
+   false
+  ],
+  [
+   "Te-gl_104.jpg",
+   "Glioma",
+   "Meningioma",
+   0.7211050987243652,
+   true
+  ],
+  [
+   "Te-gl_106.jpg",
+   "Glioma",
+   "Meningioma",
+   0.4108371138572693,
+   false
+  ],
+  [
+   "Te-gl_109.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8465445637702942,
+   false
+  ],
+  [
+   "Te-gl_110.jpg",
+   "Glioma",
+   "Meningioma",
+   0.5991960763931274,
+   true
+  ],
+  [
+   "Te-gl_115.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8620229363441467,
+   false
+  ],
+  [
+   "Te-gl_126.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8753605484962463,
+   false
+  ],
+  [
+   "Te-gl_129.jpg",
+   "Glioma",
+   "No tumor",
+   0.9892256855964661,
+   false
+  ],
+  [
+   "Te-gl_133.jpg",
+   "Glioma",
+   "No tumor",
+   0.9341171979904175,
+   false
+  ],
+  [
+   "Te-gl_14.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9410544037818909,
+   true
+  ],
+  [
+   "Te-gl_140.jpg",
+   "Glioma",
+   "Pituitary",
+   0.7021183371543884,
+   false
+  ],
+  [
+   "Te-gl_143.jpg",
+   "Glioma",
+   "No tumor",
+   0.9745065569877625,
+   false
+  ],
+  [
+   "Te-gl_149.jpg",
+   "Glioma",
+   "Meningioma",
+   0.687593936920166,
+   true
+  ],
+  [
+   "Te-gl_15.jpg",
+   "Glioma",
+   "Meningioma",
+   0.788989782333374,
+   false
+  ],
+  [
+   "Te-gl_151.jpg",
+   "Glioma",
+   "No tumor",
+   0.504783570766449,
+   false
+  ],
+  [
+   "Te-gl_153.jpg",
+   "Glioma",
+   "Meningioma",
+   0.7523748874664307,
+   true
+  ],
+  [
+   "Te-gl_157.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9330542087554932,
+   true
+  ],
+  [
+   "Te-gl_159.jpg",
+   "Glioma",
+   "No tumor",
+   0.9804492592811584,
+   false
+  ],
+  [
+   "Te-gl_16.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8705291748046875,
+   true
+  ],
+  [
+   "Te-gl_160.jpg",
+   "Glioma",
+   "Meningioma",
+   0.6333828568458557,
+   false
+  ],
+  [
+   "Te-gl_167.jpg",
+   "Glioma",
+   "No tumor",
+   0.7944303750991821,
+   false
+  ],
+  [
+   "Te-gl_170.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9032521843910217,
+   false
+  ],
+  [
+   "Te-gl_171.jpg",
+   "Glioma",
+   "No tumor",
+   0.9660202860832214,
+   false
+  ],
+  [
+   "Te-gl_172.jpg",
+   "Glioma",
+   "Meningioma",
+   0.5240834355354309,
+   true
+  ],
+  [
+   "Te-gl_178.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9032521843910217,
+   false
+  ],
+  [
+   "Te-gl_184.jpg",
+   "Glioma",
+   "Meningioma",
+   0.887662410736084,
+   true
+  ],
+  [
+   "Te-gl_187.jpg",
+   "Glioma",
+   "No tumor",
+   0.9528217315673828,
+   false
+  ],
+  [
+   "Te-gl_189.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9466193318367004,
+   false
+  ],
+  [
+   "Te-gl_190.jpg",
+   "Glioma",
+   "Meningioma",
+   0.7538948059082031,
+   true
+  ],
+  [
+   "Te-gl_194.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8722823858261108,
+   true
+  ],
+  [
+   "Te-gl_196.jpg",
+   "Glioma",
+   "No tumor",
+   0.4563758075237274,
+   false
+  ],
+  [
+   "Te-gl_199.jpg",
+   "Glioma",
+   "Meningioma",
+   0.632851779460907,
+   true
+  ],
+  [
+   "Te-gl_202.jpg",
+   "Glioma",
+   "Meningioma",
+   0.7201335430145264,
+   true
+  ],
+  [
+   "Te-gl_204.jpg",
+   "Glioma",
+   "No tumor",
+   0.8887798190116882,
+   false
+  ],
+  [
+   "Te-gl_205.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8942049145698547,
+   true
+  ],
+  [
+   "Te-gl_211.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9751792550086975,
+   false
+  ],
+  [
+   "Te-gl_212.jpg",
+   "Glioma",
+   "Pituitary",
+   0.566412627696991,
+   false
+  ],
+  [
+   "Te-gl_213.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9495541453361511,
+   true
+  ],
+  [
+   "Te-gl_215.jpg",
+   "Glioma",
+   "Meningioma",
+   0.5093326568603516,
+   false
+  ],
+  [
+   "Te-gl_218.jpg",
+   "Glioma",
+   "No tumor",
+   0.986464262008667,
+   false
+  ],
+  [
+   "Te-gl_228.jpg",
+   "Glioma",
+   "No tumor",
+   0.9660202860832214,
+   false
+  ],
+  [
+   "Te-gl_232.jpg",
+   "Glioma",
+   "Meningioma",
+   0.917063295841217,
+   true
+  ],
+  [
+   "Te-gl_238.jpg",
+   "Glioma",
+   "Pituitary",
+   0.7021183371543884,
+   false
+  ],
+  [
+   "Te-gl_247.jpg",
+   "Glioma",
+   "Meningioma",
+   0.809986412525177,
+   true
+  ],
+  [
+   "Te-gl_251.jpg",
+   "Glioma",
+   "Meningioma",
+   0.853401243686676,
+   true
+  ],
+  [
+   "Te-gl_257.jpg",
+   "Glioma",
+   "Meningioma",
+   0.6355547308921814,
+   true
+  ],
+  [
+   "Te-gl_259.jpg",
+   "Glioma",
+   "No tumor",
+   0.8887798190116882,
+   false
+  ],
+  [
+   "Te-gl_263.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8054900765419006,
+   true
+  ],
+  [
+   "Te-gl_264.jpg",
+   "Glioma",
+   "No tumor",
+   0.658402144908905,
+   false
+  ],
+  [
+   "Te-gl_27.jpg",
+   "Glioma",
+   "Meningioma",
+   0.60447758436203,
+   false
+  ],
+  [
+   "Te-gl_272.jpg",
+   "Glioma",
+   "Pituitary",
+   0.566412627696991,
+   false
+  ],
+  [
+   "Te-gl_275.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8635450601577759,
+   false
+  ],
+  [
+   "Te-gl_277.jpg",
+   "Glioma",
+   "No tumor",
+   0.9937693476676941,
+   false
+  ],
+  [
+   "Te-gl_283.jpg",
+   "Glioma",
+   "Meningioma",
+   0.6552858948707581,
+   true
+  ],
+  [
+   "Te-gl_287.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9755526185035706,
+   true
+  ],
+  [
+   "Te-gl_290.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8210751414299011,
+   true
+  ],
+  [
+   "Te-gl_303.jpg",
+   "Glioma",
+   "No tumor",
+   0.9892256855964661,
+   false
+  ],
+  [
+   "Te-gl_304.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9005221724510193,
+   true
+  ],
+  [
+   "Te-gl_305.jpg",
+   "Glioma",
+   "Meningioma",
+   0.620250940322876,
+   true
+  ],
+  [
+   "Te-gl_306.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8111076951026917,
+   true
+  ],
+  [
+   "Te-gl_308.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9327607154846191,
+   true
+  ],
+  [
+   "Te-gl_310.jpg",
+   "Glioma",
+   "No tumor",
+   0.6416193842887878,
+   false
+  ],
+  [
+   "Te-gl_313.jpg",
+   "Glioma",
+   "No tumor",
+   0.8602542877197266,
+   false
+  ],
+  [
+   "Te-gl_315.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9456899166107178,
+   true
+  ],
+  [
+   "Te-gl_316.jpg",
+   "Glioma",
+   "Meningioma",
+   0.714575469493866,
+   true
+  ],
+  [
+   "Te-gl_318.jpg",
+   "Glioma",
+   "No tumor",
+   0.955418050289154,
+   false
+  ],
+  [
+   "Te-gl_32.jpg",
+   "Glioma",
+   "Pituitary",
+   0.6289547085762024,
+   false
+  ],
+  [
+   "Te-gl_323.jpg",
+   "Glioma",
+   "No tumor",
+   0.7329710125923157,
+   false
+  ],
+  [
+   "Te-gl_330.jpg",
+   "Glioma",
+   "No tumor",
+   0.4685511887073517,
+   false
+  ],
+  [
+   "Te-gl_335.jpg",
+   "Glioma",
+   "No tumor",
+   0.8737970590591431,
+   false
+  ],
+  [
+   "Te-gl_337.jpg",
+   "Glioma",
+   "Meningioma",
+   0.7861042618751526,
+   true
+  ],
+  [
+   "Te-gl_338.jpg",
+   "Glioma",
+   "Pituitary",
+   0.566412627696991,
+   false
+  ],
+  [
+   "Te-gl_341.jpg",
+   "Glioma",
+   "No tumor",
+   0.9858235120773315,
+   false
+  ],
+  [
+   "Te-gl_349.jpg",
+   "Glioma",
+   "Meningioma",
+   0.631934642791748,
+   false
+  ],
+  [
+   "Te-gl_350.jpg",
+   "Glioma",
+   "No tumor",
+   0.9511951208114624,
+   false
+  ],
+  [
+   "Te-gl_351.jpg",
+   "Glioma",
+   "No tumor",
+   0.8054671287536621,
+   false
+  ],
+  [
+   "Te-gl_358.jpg",
+   "Glioma",
+   "Meningioma",
+   0.5280408263206482,
+   false
+  ],
+  [
+   "Te-gl_371.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9624950289726257,
+   true
+  ],
+  [
+   "Te-gl_372.jpg",
+   "Glioma",
+   "No tumor",
+   0.9923336505889893,
+   false
+  ],
+  [
+   "Te-gl_377.jpg",
+   "Glioma",
+   "Meningioma",
+   0.86990886926651,
+   true
+  ],
+  [
+   "Te-gl_389.jpg",
+   "Glioma",
+   "Pituitary",
+   0.6289547085762024,
+   false
+  ],
+  [
+   "Te-gl_39.jpg",
+   "Glioma",
+   "No tumor",
+   0.9839199185371399,
+   false
+  ],
+  [
+   "Te-gl_391.jpg",
+   "Glioma",
+   "No tumor",
+   0.46187129616737366,
+   false
+  ],
+  [
+   "Te-gl_43.jpg",
+   "Glioma",
+   "Meningioma",
+   0.49421489238739014,
+   false
+  ],
+  [
+   "Te-gl_47.jpg",
+   "Glioma",
+   "No tumor",
+   0.8922217488288879,
+   false
+  ],
+  [
+   "Te-gl_51.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8833298087120056,
+   true
+  ],
+  [
+   "Te-gl_53.jpg",
+   "Glioma",
+   "Meningioma",
+   0.46872225403785706,
+   false
+  ],
+  [
+   "Te-gl_56.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9661603569984436,
+   true
+  ],
+  [
+   "Te-gl_62.jpg",
+   "Glioma",
+   "No tumor",
+   0.9448812007904053,
+   false
+  ],
+  [
+   "Te-gl_68.jpg",
+   "Glioma",
+   "No tumor",
+   0.6996725797653198,
+   false
+  ],
+  [
+   "Te-gl_71.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9127511978149414,
+   true
+  ],
+  [
+   "Te-gl_72.jpg",
+   "Glioma",
+   "No tumor",
+   0.9745065569877625,
+   false
+  ],
+  [
+   "Te-gl_73.jpg",
+   "Glioma",
+   "Meningioma",
+   0.7245033383369446,
+   true
+  ],
+  [
+   "Te-gl_74.jpg",
+   "Glioma",
+   "No tumor",
+   0.9674632549285889,
+   false
+  ],
+  [
+   "Te-gl_76.jpg",
+   "Glioma",
+   "Pituitary",
+   0.6415590047836304,
+   false
+  ],
+  [
+   "Te-gl_78.jpg",
+   "Glioma",
+   "No tumor",
+   0.9939305782318115,
+   false
+  ],
+  [
+   "Te-gl_82.jpg",
+   "Glioma",
+   "Meningioma",
+   0.6002907156944275,
+   true
+  ],
+  [
+   "Te-gl_84.jpg",
+   "Glioma",
+   "No tumor",
+   0.6586113572120667,
+   false
+  ],
+  [
+   "Te-gl_87.jpg",
+   "Glioma",
+   "Meningioma",
+   0.9825297594070435,
+   true
+  ],
+  [
+   "Te-gl_94.jpg",
+   "Glioma",
+   "Meningioma",
+   0.8039347529411316,
+   true
+  ],
+  [
+   "Te-gl_97.jpg",
+   "Glioma",
+   "No tumor",
+   0.9972947239875793,
+   false
+  ],
+  [
+   "Te-aug-me_10.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.7374911904335022,
+   true
+  ],
+  [
+   "Te-aug-me_14.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.6158553957939148,
+   true
+  ],
+  [
+   "Te-aug-me_50.jpg",
+   "Meningioma",
+   "Glioma",
+   0.7782099843025208,
+   true
+  ],
+  [
+   "Te-aug-me_56.jpg",
+   "Meningioma",
+   "Glioma",
+   0.9252930879592896,
+   true
+  ],
+  [
+   "Te-aug-me_9.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.7914839386940002,
+   true
+  ],
+  [
+   "Te-aug-me_93.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.636755108833313,
+   true
+  ],
+  [
+   "Te-me_105.jpg",
+   "Meningioma",
+   "Glioma",
+   0.4070483446121216,
+   false
+  ],
+  [
+   "Te-me_113.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.5461453199386597,
+   false
+  ],
+  [
+   "Te-me_116.jpg",
+   "Meningioma",
+   "No tumor",
+   0.8668860793113708,
+   false
+  ],
+  [
+   "Te-me_117.jpg",
+   "Meningioma",
+   "No tumor",
+   0.99039626121521,
+   false
+  ],
+  [
+   "Te-me_126.jpg",
+   "Meningioma",
+   "No tumor",
+   0.7348853945732117,
+   false
+  ],
+  [
+   "Te-me_156.jpg",
+   "Meningioma",
+   "No tumor",
+   0.8021735548973083,
+   false
+  ],
+  [
+   "Te-me_167.jpg",
+   "Meningioma",
+   "Glioma",
+   0.506655752658844,
+   false
+  ],
+  [
+   "Te-me_169.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.9867879152297974,
+   true
+  ],
+  [
+   "Te-me_18.jpg",
+   "Meningioma",
+   "Glioma",
+   0.5559720396995544,
+   false
+  ],
+  [
+   "Te-me_180.jpg",
+   "Meningioma",
+   "No tumor",
+   0.6035121083259583,
+   false
+  ],
+  [
+   "Te-me_186.jpg",
+   "Meningioma",
+   "No tumor",
+   0.5556735396385193,
+   false
+  ],
+  [
+   "Te-me_187.jpg",
+   "Meningioma",
+   "No tumor",
+   0.5357351303100586,
+   false
+  ],
+  [
+   "Te-me_195.jpg",
+   "Meningioma",
+   "No tumor",
+   0.824414074420929,
+   false
+  ],
+  [
+   "Te-me_197.jpg",
+   "Meningioma",
+   "Glioma",
+   0.5439908504486084,
+   false
+  ],
+  [
+   "Te-me_202.jpg",
+   "Meningioma",
+   "No tumor",
+   0.973037600517273,
+   false
+  ],
+  [
+   "Te-me_208.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9639217257499695,
+   false
+  ],
+  [
+   "Te-me_209.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.6340547800064087,
+   true
+  ],
+  [
+   "Te-me_213.jpg",
+   "Meningioma",
+   "No tumor",
+   0.5838152170181274,
+   false
+  ],
+  [
+   "Te-me_214.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9806431531906128,
+   false
+  ],
+  [
+   "Te-me_216.jpg",
+   "Meningioma",
+   "No tumor",
+   0.6585811972618103,
+   false
+  ],
+  [
+   "Te-me_219.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.771888792514801,
+   false
+  ],
+  [
+   "Te-me_223.jpg",
+   "Meningioma",
+   "Glioma",
+   0.8760725259780884,
+   false
+  ],
+  [
+   "Te-me_227.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.442324161529541,
+   false
+  ],
+  [
+   "Te-me_228.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9895384311676025,
+   false
+  ],
+  [
+   "Te-me_229.jpg",
+   "Meningioma",
+   "No tumor",
+   0.5185616612434387,
+   false
+  ],
+  [
+   "Te-me_235.jpg",
+   "Meningioma",
+   "No tumor",
+   0.8668860793113708,
+   false
+  ],
+  [
+   "Te-me_241.jpg",
+   "Meningioma",
+   "Glioma",
+   0.5450780987739563,
+   false
+  ],
+  [
+   "Te-me_243.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9475727081298828,
+   false
+  ],
+  [
+   "Te-me_251.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9924909472465515,
+   false
+  ],
+  [
+   "Te-me_253.jpg",
+   "Meningioma",
+   "No tumor",
+   0.3632352650165558,
+   false
+  ],
+  [
+   "Te-me_26.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9394522905349731,
+   false
+  ],
+  [
+   "Te-me_262.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9824877381324768,
+   false
+  ],
+  [
+   "Te-me_266.jpg",
+   "Meningioma",
+   "No tumor",
+   0.7616196870803833,
+   false
+  ],
+  [
+   "Te-me_272.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.5387579202651978,
+   false
+  ],
+  [
+   "Te-me_274.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9583297371864319,
+   false
+  ],
+  [
+   "Te-me_277.jpg",
+   "Meningioma",
+   "No tumor",
+   0.6448438167572021,
+   false
+  ],
+  [
+   "Te-me_278.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9227564334869385,
+   false
+  ],
+  [
+   "Te-me_279.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9094348549842834,
+   false
+  ],
+  [
+   "Te-me_285.jpg",
+   "Meningioma",
+   "Glioma",
+   0.9743674397468567,
+   false
+  ],
+  [
+   "Te-me_29.jpg",
+   "Meningioma",
+   "No tumor",
+   0.8222213387489319,
+   false
+  ],
+  [
+   "Te-me_290.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9171265363693237,
+   false
+  ],
+  [
+   "Te-me_293.jpg",
+   "Meningioma",
+   "No tumor",
+   0.49742376804351807,
+   false
+  ],
+  [
+   "Te-me_296.jpg",
+   "Meningioma",
+   "No tumor",
+   0.7325588464736938,
+   false
+  ],
+  [
+   "Te-me_3.jpg",
+   "Meningioma",
+   "No tumor",
+   0.7546163201332092,
+   false
+  ],
+  [
+   "Te-me_31.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9949849843978882,
+   false
+  ],
+  [
+   "Te-me_37.jpg",
+   "Meningioma",
+   "No tumor",
+   0.7910441756248474,
+   false
+  ],
+  [
+   "Te-me_4.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.6301740407943726,
+   false
+  ],
+  [
+   "Te-me_41.jpg",
+   "Meningioma",
+   "Pituitary",
+   0.6299124956130981,
+   true
+  ],
+  [
+   "Te-me_42.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9810582399368286,
+   false
+  ],
+  [
+   "Te-me_49.jpg",
+   "Meningioma",
+   "No tumor",
+   0.3989056348800659,
+   false
+  ],
+  [
+   "Te-me_50.jpg",
+   "Meningioma",
+   "No tumor",
+   0.5489664673805237,
+   false
+  ],
+  [
+   "Te-me_52.jpg",
+   "Meningioma",
+   "No tumor",
+   0.6932501196861267,
+   false
+  ],
+  [
+   "Te-me_61.jpg",
+   "Meningioma",
+   "No tumor",
+   0.6764353513717651,
+   false
+  ],
+  [
+   "Te-me_62.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9700788855552673,
+   false
+  ],
+  [
+   "Te-me_66.jpg",
+   "Meningioma",
+   "No tumor",
+   0.5490750074386597,
+   false
+  ],
+  [
+   "Te-me_71.jpg",
+   "Meningioma",
+   "No tumor",
+   0.6111291646957397,
+   false
+  ],
+  [
+   "Te-me_8.jpg",
+   "Meningioma",
+   "No tumor",
+   0.948238730430603,
+   false
+  ],
+  [
+   "Te-me_81.jpg",
+   "Meningioma",
+   "No tumor",
+   0.48769327998161316,
+   false
+  ],
+  [
+   "Te-me_89.jpg",
+   "Meningioma",
+   "Glioma",
+   0.5285300612449646,
+   true
+  ],
+  [
+   "Te-me_9.jpg",
+   "Meningioma",
+   "No tumor",
+   0.5264759063720703,
+   false
+  ],
+  [
+   "Te-me_93.jpg",
+   "Meningioma",
+   "Glioma",
+   0.5455172657966614,
+   false
+  ],
+  [
+   "Te-me_94.jpg",
+   "Meningioma",
+   "No tumor",
+   0.9627769589424133,
+   false
+  ],
+  [
+   "Te-me_96.jpg",
+   "Meningioma",
+   "No tumor",
+   0.6981269121170044,
+   false
+  ],
+  [
+   "Te-no_121.jpg",
+   "No tumor",
+   "Glioma",
+   0.6500784158706665,
+   false
+  ],
+  [
+   "Te-no_149.jpg",
+   "No tumor",
+   "Meningioma",
+   0.592980682849884,
+   false
+  ],
+  [
+   "Te-no_150.jpg",
+   "No tumor",
+   "Glioma",
+   0.9316852688789368,
+   false
+  ],
+  [
+   "Te-no_217.jpg",
+   "No tumor",
+   "Meningioma",
+   0.5586227774620056,
+   false
+  ],
+  [
+   "Te-no_220.jpg",
+   "No tumor",
+   "Meningioma",
+   0.5406214594841003,
+   false
+  ],
+  [
+   "Te-no_265.jpg",
+   "No tumor",
+   "Meningioma",
+   0.4497475326061249,
+   false
+  ],
+  [
+   "Te-no_347.jpg",
+   "No tumor",
+   "Meningioma",
+   0.557517945766449,
+   false
+  ],
+  [
+   "Te-pi_119.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.6816433072090149,
+   true
+  ],
+  [
+   "Te-pi_140.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.7613425254821777,
+   true
+  ],
+  [
+   "Te-pi_2.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.8380508422851562,
+   true
+  ],
+  [
+   "Te-pi_206.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.8671993017196655,
+   true
+  ],
+  [
+   "Te-pi_209.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.936375081539154,
+   true
+  ],
+  [
+   "Te-pi_219.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.8849897384643555,
+   true
+  ],
+  [
+   "Te-pi_253.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.83223956823349,
+   true
+  ],
+  [
+   "Te-pi_254.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.6990224123001099,
+   true
+  ],
+  [
+   "Te-pi_26.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.5011252164840698,
+   true
+  ],
+  [
+   "Te-pi_27.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.5936329364776611,
+   true
+  ],
+  [
+   "Te-pi_289.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.8051770329475403,
+   true
+  ],
+  [
+   "Te-pi_294.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.775379478931427,
+   true
+  ],
+  [
+   "Te-pi_30.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.48794373869895935,
+   true
+  ],
+  [
+   "Te-pi_32.jpg",
+   "Pituitary",
+   "Glioma",
+   0.638354480266571,
+   true
+  ],
+  [
+   "Te-pi_323.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.7496389746665955,
+   true
+  ],
+  [
+   "Te-pi_364.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.538436233997345,
+   true
+  ],
+  [
+   "Te-pi_367.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.7251878976821899,
+   true
+  ],
+  [
+   "Te-pi_393.jpg",
+   "Pituitary",
+   "Glioma",
+   0.7788746953010559,
+   true
+  ],
+  [
+   "Te-pi_64.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.7641487121582031,
+   true
+  ],
+  [
+   "Te-pi_71.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.40525054931640625,
+   true
+  ],
+  [
+   "Te-pi_8.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.6859126091003418,
+   true
+  ],
+  [
+   "Te-pi_92.jpg",
+   "Pituitary",
+   "Meningioma",
+   0.4958740472793579,
+   true
+  ]
+ ]
+}

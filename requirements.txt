@@ -1,0 +1,10 @@
+torch
+torchvision
+transformers
+accelerate
+scikit-learn
+kagglehub
+matplotlib
+numpy
+Pillow
+jupyter

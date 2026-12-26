@@ -1,0 +1,14 @@
+# created when the notebook runs
+outputs/
+vit_brain_mri/
+brain-tumor-mri-dataset/
+
+# Python and Jupyter
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+venv/
+
+# system
+.DS_Store
+Thumbs.db
